@@ -3,7 +3,6 @@ import {
   CardActions,
   CardContent,
   CardMedia,
-  Grid2,
   Rating,
 } from "@mui/material";
 import SportsScore from "@mui/icons-material/SportsScore";
@@ -67,12 +66,8 @@ export const ArchiveCard = memo(function ArchiveCard({
 
   return (
     <Card className="h-full flex flex-col">
-      <div className="min-h-75 max-h-75 content-center p-2 flex justify-center">
-        {readAllOfArchive && (
-          <Grid2 container className="relative">
-            <SportsScore />
-          </Grid2>
-        )}
+      <div className="min-h-75 max-h-75 content-center p-2 flex justify-center relative">
+        {readAllOfArchive && <SportsScore className="absolute top-4 left-4" />}
         <CardMedia
           ref={imageRef}
           id={`archive-card-image-${archiveId}`}
