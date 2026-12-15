@@ -12,7 +12,7 @@ import { ScrollImagesV2 } from "./scroll-images-v2/ScrollImagesV2";
 
 const viewModes = {
   [SINGLE_PAGE_VIEW_MODE]: SwipeImages,
-  [SCROLLING_PAGE_VIEW_MODE]: ScrollImagesV2,
+  [SCROLLING_PAGE_VIEW_MODE]: ScrollImages,
 };
 
 export const ImagesPage = () => {
