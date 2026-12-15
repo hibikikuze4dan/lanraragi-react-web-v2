@@ -4,6 +4,7 @@ import {
   CardContent,
   CardMedia,
   Rating,
+  useMediaQuery,
 } from "@mui/material";
 import SportsScore from "@mui/icons-material/SportsScore";
 import { memo, useEffect, useRef, useState } from "react";
@@ -12,6 +13,7 @@ import { TitleButton } from "./title-button";
 import { makeTagsObject } from "../../utils/makeTagsObject";
 import { useArchiveThumbnail } from "../../hooks/useArchiveThumbnail";
 import useArchiveFocusLogic from "../../hooks/useArchiveFocusLogic";
+import clsx from "clsx";
 
 export const ArchiveCard = memo(function ArchiveCard({
   archive,
@@ -25,6 +27,7 @@ export const ArchiveCard = memo(function ArchiveCard({
   const [triedToGetThumbnail, setTriedToGetThumbnail] = useState(false);
   const { getThumbnailUrl } = useArchiveThumbnail();
   const { focusArchiveCardTitle } = useArchiveFocusLogic();
+  const isSvp = useMediaQuery((theme) => theme.breakpoints.down("sm"));
   const imageRef = useRef();
   const [maxWidth, setMaxWidth] = useState("100%");
   const [height, setHeight] = useState("100%");
@@ -66,8 +69,16 @@ export const ArchiveCard = memo(function ArchiveCard({
 
   return (
     <Card className="h-full flex flex-col">
-      <div className="min-h-75 max-h-75 content-center p-2 flex justify-center relative">
-        {readAllOfArchive && <SportsScore className="absolute top-4 left-4" />}
+      <div className="min-h-75 max-h-75 content-center p-2 flex justify-center relative ">
+        {readAllOfArchive && (
+          <SportsScore
+            className={clsx(
+              "absolute rounded-[50%] p-2 box-content transparent-svg",
+              isSvp && "top-2 left-2",
+              !isSvp && "top-4 left-4",
+            )}
+          />
+        )}
         <CardMedia
           ref={imageRef}
           id={`archive-card-image-${archiveId}`}
