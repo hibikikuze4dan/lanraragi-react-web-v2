@@ -3,6 +3,8 @@ import Search from "@mui/icons-material/Search";
 import History from "@mui/icons-material/History";
 import Settings from "@mui/icons-material/Settings";
 
+export const IMAGES_PER_BUNDLE = 10;
+
 export const RANDOM = "random";
 
 export const SEARCH = "search";

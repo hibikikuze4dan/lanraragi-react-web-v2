@@ -8,10 +8,11 @@ import {
   SINGLE_PAGE_VIEW_MODE,
 } from "../../../constants";
 import useImageViewMode from "../../../hooks/useImageViewMode";
+import { ScrollImagesV2 } from "./scroll-images-v2/ScrollImagesV2";
 
 const viewModes = {
   [SINGLE_PAGE_VIEW_MODE]: SwipeImages,
-  [SCROLLING_PAGE_VIEW_MODE]: ScrollImages,
+  [SCROLLING_PAGE_VIEW_MODE]: ScrollImagesV2,
 };
 
 export const ImagesPage = () => {
@@ -29,7 +30,7 @@ export const ImagesPage = () => {
   return (
     <>
       <Grid2
-        className="min-h-full min-w-full"
+        className="min-h-full min-w-full h-full"
         ref={containerRef}
         id={IMAGES_PAGE_ID}
         container

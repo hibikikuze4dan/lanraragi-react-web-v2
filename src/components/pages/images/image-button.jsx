@@ -18,10 +18,12 @@ export const ImageButton = ({
   imageId,
   getPageLink,
   index = 0,
-  setIntersectingImageRef,
+  setIntersectingImageRef = () => null,
   imagesToDisplay = 0,
   isScrollImages = false,
   lastImage = false,
+  gridWrapperClassname = "",
+  onImageLoad = () => null,
 }) => {
   const dispatch = useDispatch();
   const displayAppBar = useSelector(getDisplayAppBar);
@@ -32,7 +34,7 @@ export const ImageButton = ({
   const imageRef = useRef();
 
   useEffect(() => {
-    if (!url && !triedToGetUrl) {
+    if (!url && !triedToGetUrl && getPageLink) {
       setTriedToGetUrl(true);
       getPageLink(imageUrl).then((url) => {
         setUrl(url);
@@ -46,7 +48,7 @@ export const ImageButton = ({
     dispatch(updateImagesScrollTarget(`#${eventTargetId}`));
   };
 
-  const onImageLoad = (event) => {
+  const handleOnImageLoad = (event) => {
     if (imageRef?.current) {
       setMaxWidth(`${imageRef.current?.naturalWidth}px`);
     }
@@ -64,10 +66,16 @@ export const ImageButton = ({
         element: document.getElementById(COMPONENT_IDS.SCROLL_BOX),
       });
     }
+
+    onImageLoad(event);
   };
 
   return (
-    <Grid2 container justifyContent="center">
+    <Grid2
+      className={clsx(gridWrapperClassname)}
+      container
+      justifyContent="center"
+    >
       <Button
         id={`${imageId}-button-id`}
         className={clsx(
@@ -89,7 +97,7 @@ export const ImageButton = ({
           src={url}
           width={1200}
           height={1600}
-          onLoad={onImageLoad}
+          onLoad={handleOnImageLoad}
           style={{ maxWidth }}
         />
       </Button>
